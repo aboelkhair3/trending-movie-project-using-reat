@@ -1,13 +1,76 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates&display=swap" rel="stylesheet');
+
+:root{
+  --bg-color:#131722;
+  --main-font:"Montserrat Alternates";
+  --light-backgroundcolor:#24baef;
+  --font-color:#fff;
+  --belowcolor:rgb(72, 67, 67);
+}
+body{
+  background-color: var(--bg-color);
+  font-family:var(--main-font);
+  color:var(--font-color)
+}
+a{
+  color:var(--font-color);
+
+  text-decoration: none ;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.my-input{
+  background-color: transparent;
+  border:solid 1px #a8a8a83d;
+  color: #fff;
+}
+.pointer{
+  cursor: pointer;
+}
+.border{
+  height: 1px;
+  background-color: #a8a8a83d ;
+}
+.vote{
+  background-color: var(--light-backgroundcolor);
+    border-radius: 4px;
+
+  display: inline-block;
+}
+
+.offline{
+  background-color: var(--light-backgroundcolor);
+  box-shadow: 10px 10px 10px #ccc;
+  padding:20px;
+  position: fixed;
+  left: 50px;
+ top: 50px;
+  z-index: 99999;
+}
+.below{
+  color: var(--belowcolor);
+}
+.span1{
+  color: white;
+  font-weight: bold;
+}
+.span2{
+  color: rgb(200, 175, 175);
+  font-weight: bold;
+
+}
+/* Other CSS rules... */
+
+.search-bar .form-control {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: white;
+  margin-right: 15px;
+}
+.search-bar .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.search-bar .form-control:focus {
+  background-color: transparent;
+  color: white;
+  box-shadow: none;
 }
