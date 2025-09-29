@@ -33,7 +33,7 @@ useEffect(()=>{
       <div className=''>
         <div className='border w-25 mb-3'> </div>
       <div><h2 className='h3'>Trending <br/> movies<br/> to watch now</h2></div>
-      <p className='  py-2 below'> movies to be watched righ now </p>
+      <p className='  py-2 '> movies to be watched righ now </p>
       <div className='border  w-100 mt-3'> </div>
         
       </div>
@@ -48,8 +48,8 @@ useEffect(()=>{
     <div className=' col-md-4 d-flex align-items-center'>
       <div className=''>
         <div className='border w-25 mb-3'> </div>
-      <div><h2 className='h3'>Trending <br/> tv-shows<br/> to watch now</h2></div>
-      <p className='  py-2 below'> tv-shows to be watched righ now </p>
+      <div><h2 className='h3'>Trending <br/> TV-Shows<br/> to watch now</h2></div>
+      <p className='  py-2 '> TV-Shows to be watched righ now </p>
       <div className='border  w-100 mt-3'> </div>
         
       </div>
@@ -65,15 +65,14 @@ useEffect(()=>{
     <div className=' col-md-4 d-flex align-items-center'>
       <div className=''>
         <div className='border w-25 mb-3'> </div>
-      <div><h2 className='h3'>Trending <br/> tv-shows<br/> to watch now</h2></div>
-      <p className='  py-2 below'> tv-shows to be watched righ now </p>
+       <div><h2 className='h3'>Trending <br/> Actors</h2></div>
       <div className='border  w-100 mt-3'> </div>
         
       </div>
 
 
     </div>
-      {people.slice(0,10).map((inf,index)=><MediaInfo key={index} inf={inf}/>)}
+      {people.filter((person)=> person.profile_path!==null).slice(0,10).map((inf,index)=><MediaInfo key={index} inf={inf}/>)}
   
     
   </div>

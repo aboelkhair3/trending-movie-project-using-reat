@@ -307,7 +307,7 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
 import React, { useContext, useEffect } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, createHashRouter, RouterProvider } from 'react-router-dom'
 import LayOut from './Components/LayOut/LayOut'
 import Home from './Components/Home/Home'
 import LogIn from './Components/LogIn/LogIn'
@@ -329,11 +329,11 @@ export default function App() {
     getUserToken();
   },[])
   let{getUserToken}=useContext(GeneralContext)
-    let routers=createBrowserRouter([
+    let routers=createHashRouter([
         {path:'/',element:<LayOut/>,children:[
           {path:'home',element:<ProtectedRoute><Home/></ProtectedRoute>},
-          {path:'login',element: <LogIn/>},
-          {index:true,element:<Register/>},
+          {index:true,element: <LogIn/>},
+          {path:'/register',element:<Register/>},
           {path:'tv',element:  <ProtectedRoute><TvShows/></ProtectedRoute>},
           {path:'movies',element:<ProtectedRoute><Movies/></ProtectedRoute>},
           {path:'profile',element:<ProtectedRoute><Profile/></ProtectedRoute>},
@@ -474,8 +474,8 @@ useEffect(()=>{
     <div className=' col-md-4 d-flex align-items-center'>
       <div className=''>
         <div className='border w-25 mb-3'> </div>
-      <div><h2 className='h3'>Trending <br/> tv-shows<br/> to watch now</h2></div>
-      <p className='  py-2 below'> tv-shows to be watched righ now </p>
+      <div><h2 className='h3'>Trending <br/> TV-Shows<br/> to watch now</h2></div>
+      <p className='  py-2 '> TV-Shows to be watched righ now </p>
       <div className='border  w-100 mt-3'> </div>
         
       </div>
@@ -491,8 +491,7 @@ useEffect(()=>{
     <div className=' col-md-4 d-flex align-items-center'>
       <div className=''>
         <div className='border w-25 mb-3'> </div>
-      <div><h2 className='h3'>Trending <br/> tv-shows<br/> to watch now</h2></div>
-      <p className='  py-2 below'> tv-shows to be watched righ now </p>
+       <div><h2 className='h3'>Trending <br/> Actors</h2></div>
       <div className='border  w-100 mt-3'> </div>
         
       </div>
@@ -525,7 +524,7 @@ export default function LayOut() {
   function getLogOut(){
     localStorage.removeItem('userToken')
     setToken(null)
-    navigate('/login')
+    navigate('/')
     console.clear()
 
   }
@@ -669,7 +668,7 @@ export default function MediaInfo({inf}) {
 :    <img src={'https://image.tmdb.org/t/p/w500/'+inf.profile_path} className='w-100' alt=""/>
 }
     
-    <h5>{inf.title} {inf.name}</h5>
+    <h5 className=' text-center'>{inf.title} {inf.name}</h5>
     <div className=' vote position-absolute top-0 end-0' > {inf.vote_average?.toFixed(1)}</div>
 
     </div>
@@ -687,14 +686,58 @@ export default function MediaInfo({inf}) {
 # src\Components\Movies\Movies.jsx
 
 ```jsx
-import React from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
+import axios from 'axios'
+import React, { useContext, useEffect } from 'react'
+import { GeneralContext } from '../Context/Context';
+import MediaInfo from '../MediaInfo/MediaInfo';
+import { Helmet } from 'react-helmet';
 
 export default function Movies() {
-  return (
-    <div>
-      
+let{movies,tv,people,setmovies,setTv,setPeople}=useContext(GeneralContext);
+
+
+async function getDataType(mediaType,callback) {
+  let {data}=await axios.get(`https://api.themoviedb.org/3/trending/${mediaType}/week?api_key=4806554adfdd4433fec9e969ce6fa83a`)
+  callback(data.results);
+  console.log(data.results);
+}
+useEffect(()=>{
+  getDataType('movie',setmovies);
+},[])
+
+
+  return <>
+         <Helmet>
+                <meta charSet="utf-8" />
+                <title>Home</title>
+                <link rel="canonical" href="http://mysite.com/example" />
+            </Helmet>
+  <div className="row py-5">
+    <div className=' col-md-4 d-flex align-items-center'>
+      <div className=''>
+        <div className='border w-25 mb-3'> </div>
+      <div><h2 className='h3'>Trending <br/> movies<br/> to watch now</h2></div>
+      <p className='  py-2 below'> movies to be watched righ now </p>
+      <div className='border  w-100 mt-3'> </div>
+        
+      </div>
+
+
     </div>
-  )
+      {movies.map((inf,index)=><MediaInfo key={index} inf={inf}/>)}
+  
+    
+  </div>
+
+  
+    
+  
+  
+  
+  
+  </>
 }
 
 ```
@@ -734,9 +777,12 @@ function getback(){
 
 
    useEffect(()=>{
+
     getMoviesDetails(id,media_type);
+    if(media_type==='movie'||media_type==='tv'){
     getSimilar(id,media_type);
-   },[])
+    }
+   },[id, media_type])
   return <>
            <Helmet>
                 <meta charSet="utf-8" />
@@ -751,40 +797,42 @@ function getback(){
 
       </div>
     <div className="col-md-9">
-        <h3 className='h4'> Name: {details.title}{details.name}</h3>
+        <h3 className='h4 '> Name: {details.title}{details.name}</h3>
 
 
 
 
         <br/>
 
-        <p className='h5'><span className='span2'>overview:</span><br/>{details.overview}</p>
+        <p className='h5 mb-3'><span className='span2 mb-4'>overview :</span><br/><br/>{details.overview}</p>
         <br/>
 
             <div>
-              <span className='span1 pe-2'>Rate:</span>
-             <span className='vote'>{details.vote_average?.toFixed(1)}</span>
+              <span className='span1 pe-2'>Rating:</span>
+             <span className=''>{details.vote_average?.toFixed(1)}</span>
              </div>
-                     <br/>
-        <br/>
-
-        <br/>
-
-       <button onClick={getback} className='btn btn-info '>Back to home</button>     
+            <div>
+            
+              <h3 className='h5 my-5 '>Release Date: {details.release_date}</h3>
+            </div>
+                     
+             <button onClick={getback} className='btn  '>Back to home</button>     
     </div>
   </div>
 
 <div className='row py-5'>
   <div className='col-md-12'>
-    <h3>Similar {media_type==='movie'?'Movies':'Tv_shows'}</h3>
+    {media_type==='movie'||media_type==='tv'?    <h3>Similar {media_type==='movie'?'Movies':'Tv_shows'}</h3>
+:''}
   </div>
   {similar.filter((vot)=>vot.vote_average!==0).map((simi,index)=>(<div key={index} className='col-md-2'>
-    <Link to={`/MoviesDetails/${simi.id}/${simi.media_type}`}>
-        <div className=' position-relative'>
+    <Link to={`/MoviesDetails/${simi.id}/${media_type}`}>
+        <div className=' position-relative '>
         {simi.poster_path? <img src={'https://image.tmdb.org/t/p/w500/'+simi.poster_path} className='w-100' alt=""/>
         :<img src={'https://image.tmdb.org/t/p/w500/'+simi.profile_path} className='w-100' alt=""/> } 
-        <h3 className='h4'>{simi.title}{simi.name}</h3>
+        <h3 className='h4 text-center'>{simi.title}{simi.name} <br/></h3>
         <div className=' vote  position-absolute top-0 end-0'>{simi.vote_average?.toFixed(1)}</div>
+
     </div>
     
     </Link>
@@ -829,10 +877,10 @@ export default function Navbar({getLogOut}) {
 
     {token?  <ul className=' list-unstyled d-flex align-items-center m-0 '>
     <li className='px-2'><Link to='/home'>Home</Link></li>
-    <li className='px-2'><Link to='/movies'>movies</Link></li>
-    <li className='px-2'><Link to='/tv'>tv_shows</Link></li>
+    <li className='px-2'><Link to='/movies'>Movies</Link></li>
+    <li className='px-2'><Link to='/tv'>TV-Shows</Link></li>
     <li className='px-2'><Link to='/people'>People</Link></li>
-    <li className='px-2'><Link to='/Networks'>Networks</Link></li>
+    {/* <li className='px-2'><Link to='/Networks'>Networks</Link></li> */}
   </ul>:''}
  
 
@@ -864,8 +912,8 @@ export default function Navbar({getLogOut}) {
   <ul className=' list-unstyled d-flex align-items-center m-0 '>
     {token?<>    <li className='px-2 pointer' ><span onClick={getLogOut} >LogOut</span></li>
     <li className='px-2'><Link to='/profile'>Profile</Link></li></>
-    :<>    <li className='px-2'><Link to='/login'>LogIn</Link></li>
-    <li className='px-2'><Link to='/'>Register</Link></li></>}
+    :<>    <li className='px-2'><Link to='/'>LogIn</Link></li>
+    <li className='px-2'><Link to='/register'>Register</Link></li></>}
 
 
     {/* <li className='px-2'><Link to='profile'>Profile</Link></li> */}
@@ -899,14 +947,53 @@ export default function Networks() {
 # src\Components\People\People.jsx
 
 ```jsx
-import React from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
+import axios from 'axios'
+import React, { useContext, useEffect } from 'react'
+import { GeneralContext } from '../Context/Context';
+import MediaInfo from '../MediaInfo/MediaInfo';
+import { Helmet } from 'react-helmet';
 
 export default function People() {
-  return (
-    <div>
-      
+let{movies,tv,people,setmovies,setTv,setPeople}=useContext(GeneralContext);
+
+
+async function getDataType(mediaType,callback) {
+  let {data}=await axios.get(`https://api.themoviedb.org/3/trending/${mediaType}/week?api_key=4806554adfdd4433fec9e969ce6fa83a`)
+  callback(data.results);
+  console.log(data.results);
+}
+useEffect(()=>{
+
+  getDataType('person',setPeople);
+},[])
+
+
+  return <>
+         <Helmet>
+                <meta charSet="utf-8" />
+                <title>Actors</title>
+                <link rel="canonical" href="http://mysite.com/example" />
+            </Helmet>
+
+  
+  <div className="row py-5">
+    <div className=' col-md-4 d-flex align-items-center'>
+      <div className=''>
+        <div className='border w-25 mb-3'> </div>
+      <div><h2 className='h3'>Trending <br/> actors</h2></div>
+      <div className='border  w-100 mt-3'> </div>   
+      </div>
     </div>
-  )
+      {people.slice(0,10).map((inf,index)=><MediaInfo key={index} inf={inf}/>)}
+  
+    
+  </div>
+  
+  
+  
+  </>
 }
 
 ```
@@ -945,7 +1032,7 @@ import { Navigate } from 'react-router-dom'
 
 export default function ProtectedRoute(props) {
     if(!localStorage.getItem('userToken')){
-      return <Navigate to='/login'/>
+      return <Navigate to='/'/>
     }
     else{
      return props.children
@@ -953,22 +1040,25 @@ export default function ProtectedRoute(props) {
 
 }
 
+
 ```
 
 # src\Components\Register\Register.jsx
 
 ```jsx
+// 
 /* eslint-disable no-unused-vars */
 import axios from 'axios';
-import React, { useContext, useState } from 'react'
-import { x } from '../Context/Context';
+import Joi from 'joi';
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 
 export default function Register() {
+ 
   let navigate=useNavigate();
-  // let{navigate}=useContext(x);
-  let[error,setError]=useState('');
-  let[spiner,setspinner]=useState(false);
+  let[error,setError]=useState('')
+  let [errorList,setErrorList]=useState([])
+  let[spineer,setSpinner]=useState(false)
   let[user,setUser]=useState({
         name:'', 
         email:'', 
@@ -978,24 +1068,26 @@ export default function Register() {
   });
 
 
-  function getUser(eventinfo){
-    let my_user={...user}
-    my_user[eventinfo.target.name]=eventinfo.target.value;
-    setUser(my_user);
-    console.log(my_user);
-  }
+function getUserData(eventInfo){
+let my_user={...user}
+my_user[eventInfo.target.name]=eventInfo.target.value;
+setUser(my_user);
+console.log(my_user)
+}
 
-async function getDataToApi() {
-  setspinner(true);
+
+async function sendUserDataToApi() {
+  setSpinner(true);
 
   try {
-    let { data } = await axios.post(`https://ecommerce.routemisr.com/api/v1/auth/signup`,user);
+    let { data } = await axios.post(`https://ecommerce.routemisr.com/api/v1/auth/signup`,user,);
+
     if (data.message === "success") {
-      setspinner(false);
-      navigate("/login"); // redirect to login
+      setSpinner(false);
+      navigate("/"); // redirect to login
     }
   } catch (error) {
-    setspinner(false);
+    setSpinner(false);
 
     // ✅ Safely catch and show error
     if (error.response) {
@@ -1008,41 +1100,119 @@ async function getDataToApi() {
 }
 
 
-  
 
-  function getsumbit(e){
-    e.preventDefault();
-    setspinner(true)
-    getDataToApi();
+function getRestirationForm(e){
+  e.preventDefault();
+  setSpinner(true)
+  let y=getValidateRegester();
+  if(y.error)
+  {
+    setSpinner(false);
+    setErrorList(y.error.details);
+    
   }
+  else{
+    setSpinner(true);  /////// mn 3andy deh
+    sendUserDataToApi();
 
 
+  }
+}
+function getValidateRegester(){
+ let x= Joi.object({
+    name:Joi.string().min(3).max(50).required(),
+    email:Joi.string().email({minDomainSegments:2,tlds:{allow:['com','net']}}).required(),
+    phone:Joi.number().required(),
+    password:Joi.string().pattern(/^[A-Z][a-z]{3,6}/),
+    rePassword:Joi.string().pattern(/^[A-Z][a-z]/),
+  });
+  return x.validate(user,{abortEarly:false});
+}
 
+  return <>
+  { errorList.map((list,index)=>{
+    if(list.context.label==='password')
+    {
+      return <div key={index} className="alert alert-danger my-2 ">password invalid</div>
 
+    }
+    else{
+     return <div key={index} className="alert alert-danger my-2 ">{list.message}</div>
+    }
+  } )}
 
-
-
-
-  return<>
-  {error.length>0? <div className='alert alert-danger'>{error}</div>:''}
-  <form onSubmit={getsumbit} >
-    <label htmlFor="name">Name:</label>
-    <input onChange={getUser} type="text" name='name' id='name' className=' form-control my-input my-2 '/>
-    <label htmlFor="email">Email:</label>
-    <input onChange={getUser}  type="email" name='email' id='email' className=' form-control my-input my-2 '/>
-    <label htmlFor="password">Password:</label>
-    <input onChange={getUser}  type="password" name='password' id='password' className=' form-control my-input my-2 '/>
-    <label htmlFor="rePassword">RePassword:</label>
-    <input onChange={getUser}  type="password" name='rePassword' id='rePassword' className=' form-control my-input my-2 '/>
-    <label htmlFor="phone">Phone:</label>
-    <input onChange={getUser}  type="number" name='phone' id='phone' className=' form-control my-input my-2 '/>
-    <button type='sumbit' className='btn btn-info'>
-      {spiner===true?<i className=' fas fa-spin fa-spinner'></i>:'Register'}
-    </button> 
+  {error.length >0 ?<div className="alert alert-danger my-2 ">{error}</div>:''}
+    <div>
+    <h2 className='h3 text-center'>Create Account</h2>
+    <p className='text-center'>Get started with your free account</p>
+  </div>
+  <form onSubmit={getRestirationForm} >
+    <label htmlFor="name"> Name :</label>
+    <input onChange={getUserData} type="text" className=' form-control my-input my-2 ' name='name' id='name'/>
+    <label htmlFor="email"> Email :</label>
+    <input  onChange={getUserData}type="email" className=' form-control my-input my-2 ' name='email' id='email'/>
+    <label htmlFor="password"> Password :</label>
+    <input   onChange={getUserData}type="password" className=' form-control my-input my-2 ' name='password' id='password'/>
+    <label htmlFor="rePassword"> RePassword :</label>
+    <input   onChange={getUserData}type="Password" className=' form-control my-input my-2 ' name='rePassword' id='rePassword'/>
+    <label htmlFor="phone"> Phone :</label>
+    <input  onChange={getUserData} type="number" className=' form-control my-input my-2 ' name='phone' id='phone'/>
+    
+    <button type='submit' className=' btn btn-info  justify-content-center'> 
+      {spineer===true?<i className='fas fa-spinner fa-spin '></i>:'register'}</button>
   </form>
-  
   </>
 }
+
+	
+
+
+// // async function sendUserDataToApi() {
+// //   setSpinner(true);
+
+// //   try {
+// //     let { data } = await axios.post(
+// //       `https://ecommerce.routemisr.com/api/v1/auth/signup`,
+// //       user,
+    
+// //     );
+
+// //     if (data.message === "success") {
+// //       setSpinner(false);
+// //       // navigate("/login"); // redirect to login
+// //     }
+// //   } catch (error) {
+// //     setSpinner(false);
+
+// //     // ✅ Safely catch and show error
+// //     if (error.response) {
+// //       // Example: "email already exists"
+// //       setError(error.response.data.message);
+// //     } else {
+// //       setError("Something went wrong, please try again");
+// //     }
+// //   }
+// // }
+
+
+
+
+// // async function sendUserDataToApi(){
+  
+// // let{data}= await axios.post(`https://ecommerce.routemisr.com/api/v1/auth/signup`,user)
+// // if(data.message === 'success'){
+// //     setSpinner(false);
+
+// //     navigate('/login')
+
+// //   // login or whatever
+// // }
+// // else{
+// //     setSpinner(false);
+
+// //   setError(data.message)
+
+// // }
 
 ```
 
@@ -1104,34 +1274,87 @@ export default function SearchResults() {
 # src\Components\TvShows\TvShows.jsx
 
 ```jsx
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
+import axios from 'axios'
+import React, { useContext, useEffect } from 'react'
+import { GeneralContext } from '../Context/Context';
+import MediaInfo from '../MediaInfo/MediaInfo';
+import { Helmet } from 'react-helmet';
+
+export default function TvShows() {
+let{movies,tv,people,setmovies,setTv,setPeople}=useContext(GeneralContext);
+
+
+async function getDataType(mediaType,callback) {
+  let {data}=await axios.get(`https://api.themoviedb.org/3/trending/${mediaType}/week?api_key=4806554adfdd4433fec9e969ce6fa83a`)
+  callback(data.results);
+  console.log(data.results);
+}
+useEffect(()=>{
+  getDataType('tv',setTv);
+},[])
+
+
+  return <>
+         <Helmet>
+                <meta charSet="utf-8" />
+                <title>Tv_shows</title>
+                <link rel="canonical" href="http://mysite.com/example" />
+            </Helmet>
+
+  <div className="row py-5">
+    <div className=' col-md-4 d-flex align-items-center'>
+      <div className=''>
+        <div className='border w-25 mb-3'> </div>
+      <div><h2 className='h3'>Trending <br/> tv-shows<br/> to watch now</h2></div>
+      <p className='  py-2 below'> tv-shows to be watched righ now </p>
+      <div className='border  w-100 mt-3'> </div>
+        
+      </div>
+
+
+    </div>
+      {tv.map((inf,index)=><MediaInfo key={index} inf={inf}/>)}
+  
+    
+  </div>
+  
+
+  
+  
+  </>
+}
 
 ```
 
 # src\index.css
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates&display=swap" rel="stylesheet');
+@import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@500&display=swap');
 
 :root{
   --bg-color:#131722;
-  --main-font:"Montserrat Alternates";
-  --light-backgroundcolor:#24baef;
-  --font-color:#fff;
+ font-family: "Alan Sans", sans-serif;
+   --light-backgroundcolor:#24baef;
+  --font-color:#fae3e3;
   --belowcolor:rgb(72, 67, 67);
 }
 body{
-  background-color: var(--bg-color);
+background: #E3B505;
+background: linear-gradient(192deg,rgba(227, 181, 5, 1) 7%, rgba(149, 25, 12, 1) 70%);
   font-family:var(--main-font);
   color:var(--font-color)
 }
 a{
   color:var(--font-color);
+  font-weight: bold;
 
   text-decoration: none ;
 }
 
 .my-input{
-  background-color: transparent;
+  background-color: white;
   border:solid 1px #a8a8a83d;
   color: #fff;
 }
@@ -1166,8 +1389,7 @@ a{
   font-weight: bold;
 }
 .span2{
-  color: rgb(200, 175, 175);
-  font-weight: bold;
+    font-weight: 1000;
 
 }
 /* Other CSS rules... */
@@ -1185,6 +1407,9 @@ a{
   background-color: transparent;
   color: white;
   box-shadow: none;
+}
+.btn{
+ background-color:  #a0ced9;
 }
 ```
 

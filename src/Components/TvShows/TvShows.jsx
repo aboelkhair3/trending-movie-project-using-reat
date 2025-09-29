@@ -31,8 +31,8 @@ useEffect(()=>{
     <div className=' col-md-4 d-flex align-items-center'>
       <div className=''>
         <div className='border w-25 mb-3'> </div>
-      <div><h2 className='h3'>Trending <br/> tv-shows<br/> to watch now</h2></div>
-      <p className='  py-2 below'> tv-shows to be watched righ now </p>
+      <div><h2 className='h3'>Trending <br/> TV-shows<br/> to watch now</h2></div>
+      <p className='  py-2 '> tv-shows to be watched righ now </p>
       <div className='border  w-100 mt-3'> </div>
         
       </div>

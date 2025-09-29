@@ -1,25 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates&display=swap" rel="stylesheet');
+@import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@500&display=swap');
 
 :root{
   --bg-color:#131722;
-  --main-font:"Montserrat Alternates";
-  --light-backgroundcolor:#24baef;
-  --font-color:#fff;
+ font-family: "Alan Sans", sans-serif;
+   --light-backgroundcolor:#24baef;
+  --font-color:#fae3e3;
   --belowcolor:rgb(72, 67, 67);
 }
 body{
-  background-color: var(--bg-color);
+background: #E3B505;
+background: radial-gradient(circle, rgba(227, 181, 5, 1) 7%, rgba(149, 25, 12, 1) 100%);
   font-family:var(--main-font);
   color:var(--font-color)
 }
 a{
   color:var(--font-color);
+  font-weight: bold;
 
   text-decoration: none ;
 }
 
 .my-input{
-  background-color: transparent;
+  background-color: white;
   border:solid 1px #a8a8a83d;
   color: #fff;
 }
@@ -54,8 +56,7 @@ a{
   font-weight: bold;
 }
 .span2{
-  color: rgb(200, 175, 175);
-  font-weight: bold;
+    font-weight: 1000;
 
 }
 /* Other CSS rules... */
@@ -73,4 +74,7 @@ a{
   background-color: transparent;
   color: white;
   box-shadow: none;
+}
+.btn{
+ background-color:  #a0ced9;
 }

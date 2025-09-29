@@ -50,30 +50,26 @@ function getback(){
 
       </div>
     <div className="col-md-9">
-        <h3 className='h4'> Name: {details.title}{details.name}</h3>
+        <h3 className='h4 '> Name: {details.title}{details.name}</h3>
 
 
 
 
         <br/>
 
-        <p className='h5'><span className='span2'>overview:</span><br/>{details.overview}</p>
+        <p className='h5 mb-3'><span className='span2 mb-4'>overview :</span><br/><br/>{details.overview}</p>
         <br/>
 
             <div>
-              <span className='span1 pe-2'>Rate:</span>
-             <span className='vote'>{details.vote_average?.toFixed(1)}</span>
+              <span className='span1 pe-2'>Rating:</span>
+             <span className=''>{details.vote_average?.toFixed(1)}</span>
              </div>
             <div>
             
-              <h3 className='h5 my-5 '>Release_date: {details.release_date}</h3>
+              <h3 className='h5 my-5 '>Release Date: {details.release_date}</h3>
             </div>
-                     <br/>
-        <br/>
-
-        <br/>
-
-       <button onClick={getback} className='btn btn-info '>Back to home</button>     
+                     
+             <button onClick={getback} className='btn  '>Back to home</button>     
     </div>
   </div>
 
@@ -84,12 +80,11 @@ function getback(){
   </div>
   {similar.filter((vot)=>vot.vote_average!==0).map((simi,index)=>(<div key={index} className='col-md-2'>
     <Link to={`/MoviesDetails/${simi.id}/${media_type}`}>
-        <div className=' position-relative'>
+        <div className=' position-relative '>
         {simi.poster_path? <img src={'https://image.tmdb.org/t/p/w500/'+simi.poster_path} className='w-100' alt=""/>
         :<img src={'https://image.tmdb.org/t/p/w500/'+simi.profile_path} className='w-100' alt=""/> } 
-        <h3 className='h4'>{simi.title}{simi.name}</h3>
+        <h3 className='h4 text-center'>{simi.title}{simi.name} <br/></h3>
         <div className=' vote  position-absolute top-0 end-0'>{simi.vote_average?.toFixed(1)}</div>
-        <h3 className='h5 my-5 '>Release_date: {details.release_date}</h3>
 
     </div>
     

@@ -33,7 +33,7 @@ useEffect(()=>{
     <div className=' col-md-4 d-flex align-items-center'>
       <div className=''>
         <div className='border w-25 mb-3'> </div>
-      <div><h2 className='h3'>Trending <br/> actors<br/> to watch now</h2></div>
+      <div><h2 className='h3'>Trending <br/> actors</h2></div>
       <div className='border  w-100 mt-3'> </div>   
       </div>
     </div>

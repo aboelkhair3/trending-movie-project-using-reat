@@ -22,10 +22,10 @@ export default function Navbar({getLogOut}) {
 
     {token?  <ul className=' list-unstyled d-flex align-items-center m-0 '>
     <li className='px-2'><Link to='/home'>Home</Link></li>
-    <li className='px-2'><Link to='/movies'>movies</Link></li>
-    <li className='px-2'><Link to='/tv'>tv_shows</Link></li>
+    <li className='px-2'><Link to='/movies'>Movies</Link></li>
+    <li className='px-2'><Link to='/tv'>TV-Shows</Link></li>
     <li className='px-2'><Link to='/people'>People</Link></li>
-    <li className='px-2'><Link to='/Networks'>Networks</Link></li>
+    {/* <li className='px-2'><Link to='/Networks'>Networks</Link></li> */}
   </ul>:''}
  
 
@@ -56,9 +56,10 @@ export default function Navbar({getLogOut}) {
   
   <ul className=' list-unstyled d-flex align-items-center m-0 '>
     {token?<>    <li className='px-2 pointer' ><span onClick={getLogOut} >LogOut</span></li>
-    <li className='px-2'><Link to='/profile'>Profile</Link></li></>
-    :<>    <li className='px-2'><Link to='/login'>LogIn</Link></li>
-    <li className='px-2'><Link to='/'>Register</Link></li></>}
+    {/* <li className='px-2'><Link to='/profile'>Profile</Link></li> */}
+    </>
+    :<>    <li className='px-2'><Link to='/'>LogIn</Link></li>
+    <li className='px-2'><Link to='/register'>Register</Link></li></>}
 
 
     {/* <li className='px-2'><Link to='profile'>Profile</Link></li> */}

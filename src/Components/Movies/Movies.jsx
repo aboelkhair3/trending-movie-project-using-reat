@@ -31,7 +31,7 @@ useEffect(()=>{
       <div className=''>
         <div className='border w-25 mb-3'> </div>
       <div><h2 className='h3'>Trending <br/> movies<br/> to watch now</h2></div>
-      <p className='  py-2 below'> movies to be watched righ now </p>
+      <p className='  py-2 '> movies to be watched righ now </p>
       <div className='border  w-100 mt-3'> </div>
         
       </div>

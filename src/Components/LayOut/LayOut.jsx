@@ -9,7 +9,7 @@ export default function LayOut() {
   function getLogOut(){
     localStorage.removeItem('userToken')
     setToken(null)
-    navigate('/login')
+    navigate('/')
     console.clear()
 
   }

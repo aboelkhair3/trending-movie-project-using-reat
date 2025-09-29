@@ -26,8 +26,8 @@ export default function App() {
     let routers=createHashRouter([
         {path:'/',element:<LayOut/>,children:[
           {path:'home',element:<ProtectedRoute><Home/></ProtectedRoute>},
-          {path:'login',element: <LogIn/>},
-          {index:true,element:<Register/>},
+          {index:true,element: <LogIn/>},
+          {path:'/register',element:<Register/>},
           {path:'tv',element:  <ProtectedRoute><TvShows/></ProtectedRoute>},
           {path:'movies',element:<ProtectedRoute><Movies/></ProtectedRoute>},
           {path:'profile',element:<ProtectedRoute><Profile/></ProtectedRoute>},
